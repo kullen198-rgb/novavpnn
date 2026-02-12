@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaVPN – Fast. Secure. Private.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:radial-gradient(circle at top,#0f172a,#020617); color:#e5e7eb; line-height:1.6; overflow-x:hidden; scroll-behavior:smooth; }
+h1,h2,h3{ font-weight:800; margin-bottom:10px; }
+a{ text-decoration:none; transition:0.3s; color:#38bdf8; }
+button{ cursor:pointer; transition:0.3s; }
+
+/* ===== SPLASH ===== */
+#splash { position:fixed; inset:0; background:#020617; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:9999; color:#38bdf8; font-size:1.2rem; text-align:center; }
+#splash h1{ font-size:2.5rem; margin-bottom:15px; background:linear-gradient(90deg,#38bdf8,#818cf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+#splash p{ margin-top:5px; font-size:1rem; color:#94a3b8; }
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;background:rgba(2,6,23,0.85);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;z-index:999;}
+nav a{margin-left:15px;color:#e5e7eb;font-weight:600;}
+nav a:hover{color:#38bdf8;}
+
+/* ===== HERO ===== */
+header{padding:60px 20px;text-align:center;}
+header h1{font-size:2.5rem;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+header p{margin-top:15px;font-size:1.1rem;color:#cbd5f5;}
+.cta a, .animated-cta{
+  margin-top:20px;
+  padding:12px 28px;
+  background: linear-gradient(270deg,#38bdf8,#6366f1,#818cf8);
+  background-size:600% 600%;
+  color:#020617;
+  font-weight:600;
+  border-radius:999px;
+  display:inline-block;
+  text-align:center;
+  animation: gradientMove 5s ease infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cta a:hover, .animated-cta:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px rgba(56,189,248,0.6);
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ===== SECTIONS & CARDS ===== */
+section{padding:50px 20px; max-width:1100px;margin:auto;}
+.features{display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:20px;}
+.card{background:rgba(255,255,255,0.05);border-radius:15px;padding:20px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);transition:0.3s;font-size:0.9rem;}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(56,189,248,0.4);}
+.card h3{color:#93c5fd;font-size:1.1rem;}
+.card .price{font-size:1.2rem;font-weight:800;margin:8px 0;}
+.most-popular{border:2px solid #38bdf8;position:relative;}
+.most-popular::before{content:'Most Popular';position:absolute;top:-10px;right:-10px;background:#38bdf8;color:#020617;padding:4px 10px;border-radius:999px;font-size:0.7rem;font-weight:700;}
+
+/* ===== SERVER STATUS ===== */
+.status-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:20px;}
+.status-card .card h3{font-size:1rem;}
+.status{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:0.85rem;}
+.status-dot{width:10px;height:10px;border-radius:50%;position:relative;}
+.status-dot.online{background:#22c55e;box-shadow:0 0 8px #22c55e;}
+.status-dot.online::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:pulseOnline 1.5s infinite;opacity:0.5;}
+.status-dot.degraded{background:#facc15;}
+@keyframes pulseOnline{0%{transform:scale(1);opacity:0.7}70%{transform:scale(2.5);opacity:0}100%{opacity:0}}
+
+/* ===== SERVER CHARTS ===== */
+.server-chart {
+  width: 100%;
+  height: 40px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.server-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: linear-gradient(270deg,#22c55e,#facc15,#f87171,#22c55e);
+  background-size: 600% 100%;
+  animation: barPulse 3s linear infinite;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.5s ease;
+}
+
+/* Spark tip */
+.server-bar::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--spark-left, 0%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px #fff, 0 0 20px #38bdf8, 0 0 28px #6366f1;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: left 0.5s ease;
+}
+
+/* Shimmer effect */
+.server-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0), rgba(255,255,255,0.4));
+  transform: skewX(-20deg);
+  animation: shimmerMove 1.5s linear infinite;
+  pointer-events: none;
+  border-radius: 10px;
+}
+
+@keyframes barPulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmerMove {
+  0% { left: -50%; }
+  100% { left: 100%; }
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:30px;}
+.testimonial-card{background:rgba(255,255,255,0.05);border-radius:15px;padding:20px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);transition:0.3s;}
+.testimonial-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(56,189,248,0.4);}
+.testimonial-card p{font-size:0.9rem;margin-top:10px;color:#cbd5f5;}
+
+/* ===== FAQ ===== */
+.faq{max-width:800px;margin:40px auto;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,0.1);padding:15px 0;}
+.faq-question{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease;padding-top:0;font-size:0.9rem;color:#cbd5f5;}
+
+/* ===== FOOTER ===== */
+footer{padding:30px 20px;color:#94a3b8;font-size:0.8rem;text-align:center;}
+.social-links{display:flex;justify-content:center;gap:18px;margin-top:15px;}
+.glow-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:45px;height:45px;border-radius:50%;background:#020617;overflow:hidden;transition:transform 0.3s ease;color:#38bdf8;animation:neonPulse 2.5s infinite;}
+.glow-icon::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(45deg,#38bdf8,#6366f1,#818cf8,#38bdf8);background-size:300% 300%;animation:glowPulse 3s linear infinite;z-index:0;}
+.glow-icon::after{content:"";position:absolute;inset:2px;background:#020617;border-radius:50%;z-index:1;}
+.glow-icon svg{width:22px;height:22px;z-index:2;fill:currentColor;transition:transform 0.3s ease, filter 0.3s ease;}
+.glow-icon:hover{transform:scale(1.25);}
+.glow-icon:hover svg{fill:#fff;filter:drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 12px #6366f1);}
+@keyframes glowPulse{0%{background-position:0% 50%;box-shadow:0 0 5px #38bdf8;}50%{background-position:300% 50%;box-shadow:0 0 25px #6366f1;}100%{background-position:0% 50%;box-shadow:0 0 5px #38bdf8;}}
+@keyframes neonPulse{0%{box-shadow:0 0 10px #38bdf8;}50%{box-shadow:0 0 25px #6366f1;}100%{box-shadow:0 0 10px #38bdf8;}}
+
+/* FLOATING SOCIAL BUTTONS */
+.floating-social{position:fixed;bottom:25px;right:25px;display:flex;flex-direction:column;gap:15px;z-index:1001;opacity:0;transition:opacity 1s;}
+.floating-social.visible{opacity:1;}
+.floating-social a{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:neonPulse 2.5s infinite;color:#38bdf8;transition:transform 0.3s;}
+.floating-social a:hover{transform:scale(1.3);}
+.floating-social svg{width:24px;height:24px;fill:currentColor;}
+
+/* TERMS / WARNING */
+#terms-banner{position:fixed;bottom:0;left:0;width:100%;background:rgba(0,0,0,0.85);color:#e5e7eb;padding:15px;text-align:center;font-size:0.85rem;z-index:1000;}
+#terms-banner button{margin-left:15px;padding:5px 12px;background:#38bdf8;color:#020617;border:none;border-radius:999px;font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <h1>Verifying Your Connection...</h1>
+  <p>Please wait a moment while we ensure a safe browsing experience.</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div><strong>NovaVPN</strong></div>
+  <div>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#servers">Servers</a>
+    <a href="#download">Download</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <h1>NovaVPN</h1>
+  <p>Blazing-fast speeds. Military-grade encryption. Total privacy.</p>
+  <div class="cta"><a href="#download">Get Started Free</a></div>
+</header>
+
+<!-- FEATURES -->
+<section id="features">
+  <h2 style="text-align:center;font-size:2rem;margin-bottom:30px;">Why Choose NovaVPN</h2>
+  <div class="features">
+    <div class="card"><h3>🔒 Secure</h3><p>AES-256 encryption protects your data.</p></div>
+    <div class="card"><h3>⚡ Fast</h3><p>Low-latency servers worldwide.</p></div>
+    <div class="card"><h3>🌍 Global Access</h3><p>Connect from anywhere instantly.</p></div>
+    <div class="card"><h3>🕵️ No Logs</h3><p>Your activity is never tracked or sold.</p></div>
+    <div class="card"><h3>💻 Multi-Device</h3><p>Use NovaVPN on all your devices.</p></div>
+    <div class="card"><h3>🛡️ Advanced Protection</h3><p>Kill switch & DNS leak protection included.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2 style="text-align:center;font-size:2rem;margin-bottom:30px;">Pricing Plans</h2>
+  <div class="features">
+    <div class="card">
+      <h3>Free</h3>
+      <div class="price">$0 / month</div>
+      <p>1 device<br>Limited locations</p>
+      <button class="animated-cta">7 Day Free Trial</button>
+    </div>
+    <div class="card most-popular">
+      <h3>Pro</h3>
+      <div class="price">$9.99 / month</div>
+      <p>5 devices<br>All locations</p>
+      <button class="animated-cta">Buy Pro</button>
+    </div>
+    <div class="card">
+      <h3>Ultimate</h3>
+      <div class="price">$19.99 / month</div>
+      <p>Unlimited everything<br>Priority servers</p>
+      <button class="animated-cta">Buy Ultimate</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <h2 style="text-align:center;font-size:2rem;margin-bottom:30px;">What Our Users Say</h2>
+  <div class="features">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <img src="https://i.pravatar.cc/50?img=12" alt="Avatar" style="border-radius:50%;width:50px;height:50px;">
+        <strong>John D.</strong>
+      </div>
+      <p>★★★★★ "Fast and reliable VPN! I can stream and browse safely from anywhere."</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <img src="https://i.pravatar.cc/50?img=32" alt="Avatar" style="border-radius:50%;width:50px;height:50px;">
+        <strong>Emma S.</strong>
+      </div>
+      <p>★★★★★ "Easy to use, excellent privacy protection, and great customer support."</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <img src="https://i.pravatar.cc/50?img=44" alt="Avatar" style="border-radius:50%;width:50px;height:50px;">
+        <strong>Michael R.</strong>
+      </div>
+      <p>★★★★★ "Affordable subscription plans with super-fast servers worldwide!"</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVER STATUS -->
+<section id="servers">
+  <h2 style="text-align:center;font-size:2rem;margin-bottom:20px;">Server Status</h2>
+  <div class="status-card">
+    <div class="card">
+      <h3>🇺🇸 US-East</h3>
+      <p class="status"><span class="status-dot online"></span> <span id="us-status">Online</span></p>
+      <p>Latency: <span id="us-latency">--</span> ms</p>
+      <p>Uptime: <span id="us-uptime">--</span>%</p>
+      <div class="server-chart"><div class="server-bar" id="us-bar"></div></div>
+    </div>
+    <div class="card">
+      <h3>🇪🇺 Europe</h3>
+      <p class="status"><span class="status-dot online"></span> <span id="eu-status">Online</span></p>
+      <p>Latency: <span id="eu-latency">--</span> ms</p>
+      <p>Uptime: <span id="eu-uptime">--</span>%</p>
+      <div class="server-chart"><div class="server-bar" id="eu-bar"></div></div>
+    </div>
+    <div class="card">
+      <h3>🇬🇧 UK-London</h3>
+      <p class="status"><span class="status-dot online"></span> <span id="uk-status">Online</span></p>
+      <p>Latency: <span id="uk-latency">--</span> ms</p>
+      <p>Uptime: <span id="uk-uptime">--</span>%</p>
+      <div class="server-chart"><div class="server-bar" id="uk-bar"></div></div>
+    </div>
+    <div class="card">
+      <h3>🇸🇬 Asia</h3>
+      <p class="status"><span class="status-dot degraded"></span> <span id="asia-status">Degraded</span></p>
+      <p>Latency: <span id="asia-latency">--</span> ms</p>
+      <p>Uptime: <span id="asia-uptime">--</span>%</p>
+      <div class="server-chart"><div class="server-bar" id="asia-bar"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <h2 style="text-align:center;font-size:2rem;margin-bottom:30px;">Download Apps</h2>
+  <div class="cta" style="text-align:center;">
+    <a href="#" class="animated-cta">Windows</a>
+    <a href="#" class="animated-cta" style="margin-left:10px;">Android</a>
+    <a href="#" class="animated-cta" style="margin-left:10px;">iOS</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <h2 style="text-align:center;font-size:2rem;margin-bottom:30px;">What Our Users Say</h2>
+  <div class="testimonials">
+    <div class="testimonial-card">
+      <h3>Sarah, UK</h3>
+      <p>"NovaVPN helped me stream geo-restricted content easily!"</p>
+    </div>
+    <div class="testimonial-card">
+      <h3>Mike, US</h3>
+      <p>"Fast servers and excellent privacy features."</p>
+    </div>
+    <div class="testimonial-card">
+      <h3>Li, SG</h3>
+      <p>"The Asia server is perfect for low latency gaming."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 style="text-align:center;font-size:2rem;margin-bottom:30px;">FAQ</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-question">Can I use NovaVPN on multiple devices? <span>+</span></div>
+      <div class="faq-answer">Yes, depending on your plan, you can connect multiple devices simultaneously.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How secure is NovaVPN? <span>+</span></div>
+      <div class="faq-answer">We use AES-256 encryption, a kill switch, and no-logs policy to ensure maximum security.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I stream Netflix/Disney+? <span>+</span></div>
+      <div class="faq-answer">Yes! Our servers are optimized to bypass geo-restrictions for streaming services.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 NovaVPN. All rights reserved.</div>
+  <div class="social-links">
+  <a href="https://discord.gg/93WQGytY77" target="_blank" class="glow-icon">
+    <svg viewBox="0 0 71 55"><path fill="currentColor" d="M60.104 4.552A58.791 58.791 0 0044.85 0l-2.115 4.39c-7.657-1.13-15.41-1.13-23.058 0L17.563 0a58.75 58.75 0 00-15.25 4.552C.67 19.042.184 33.512 1.207 47.89a59.35 59.35 0 0016.84 7.514l1.114-2.55c-5.084-1.513-9.873-3.822-14.36-6.81 0 0 .304-.265.705-.63 0 0 3.303 2.173 7.44 4.035 0 0 5.58 3.5 16.053 2.5 10.47 1 16.053-2.5 16.053-2.5 4.137-1.86 7.44-4.035 7.44-4.035.4.366.705.63.705.63-4.488 2.988-9.277 5.296-14.36 6.81l1.114 2.55a59.35 59.35 0 0016.84-7.514c1.023-14.378.537-28.848-5.683-43.338zM23.725 37.564c-3.018 0-5.48-2.777-5.48-6.19 0-3.413 2.442-6.19 5.48-6.19 3.053 0 5.523 2.777 5.48 6.19 0 3.413-2.427 6.19-5.48 6.19zm23.55 0c-3.018 0-5.48-2.777-5.48-6.19 0-3.413 2.442-6.19 5.48-6.19 3.053 0 5.523 2.777 5.48 6.19 0 3.413-2.427 6.19-5.48 6.19z"/></svg>
+  </a>
+  <a href="https://www.youtube.com/@Tricksterr8oo4" target="_blank" class="glow-icon">
+    <svg viewBox="0 0 576 512"><path fill="currentColor" d="M549.655 124.083c-6.281-23.655-24.846-42.194-48.608-48.539C456.015 64 288 64 288 64S119.985 64 74.953 75.544c-23.762 6.345-42.327 24.884-48.608 48.539C16 169.118 16 256 16 256s0 86.882 10.345 131.917c6.281 23.655 24.846 42.194 48.608 48.539C119.985 448 288 448 288 448s136.015 0 233.047-11.544c23.762-6.345 42.327-24.884 48.608-48.539C560 342.882 560 256 560 256s0-86.882-10.345-131.917zM232 336V176l142 80-142 80z"/></svg>
+  </a>
+  <a href="https://t.me/+OOR2QOItwHg2YWNk" target="_blank" class="glow-icon">
+    <svg viewBox="0 0 240 240"><path fill="currentColor" d="M120 0C53.73 0 0 53.73 0 120s53.73 120 120 120 120-53.73 120-120S186.27 0 120 0zm55.2 84.53l-22.14 104.44c-1.66 7.42-6.03 9.28-12.24 5.77l-33.84-24.94-16.33 15.73c-1.8 1.8-3.32 3.32-6.04 3.32l2.16-30.47 55.53-50.13c2.41-2.16-.53-3.38-3.76-1.22l-68.55 43.14-29.52-9.2c-6.42-2-6.54-6.42 1.34-9.52l114.84-44.23c5.33-2.02 9.96 1.34 8.8 9.8z"/></svg>
+  </a>
+</div>
+</footer>
+
+<!-- FLOATING SOCIAL -->
+<div class="floating-social">
+  <a href="https://discord.gg/93WQGytY77" target="_blank">
+    <svg viewBox="0 0 71 55"><path fill="currentColor" d="M60.104 4.552A58.791 58.791 0 0044.85 0l-2.115 4.39c-7.657-1.13-15.41-1.13-23.058 0L17.563 0a58.75 58.75 0 00-15.25 4.552C.67 19.042.184 33.512 1.207 47.89a59.35 59.35 0 0016.84 7.514l1.114-2.55c-5.084-1.513-9.873-3.822-14.36-6.81 0 0 .304-.265.705-.63 0 0 3.303 2.173 7.44 4.035 0 0 5.58 3.5 16.053 2.5 10.47 1 16.053-2.5 16.053-2.5 4.137-1.86 7.44-4.035 7.44-4.035.4.366.705.63.705.63-4.488 2.988-9.277 5.296-14.36 6.81l1.114 2.55a59.35 59.35 0 0016.84-7.514c1.023-14.378.537-28.848-5.683-43.338zM23.725 37.564c-3.018 0-5.48-2.777-5.48-6.19 0-3.413 2.442-6.19 5.48-6.19 3.053 0 5.523 2.777 5.48 6.19 0 3.413-2.427 6.19-5.48 6.19zm23.55 0c-3.018 0-5.48-2.777-5.48-6.19 0-3.413 2.442-6.19 5.48-6.19 3.053 0 5.523 2.777 5.48 6.19 0 3.413-2.427 6.19-5.48 6.19z"/></svg>
+  </a>
+  <a href="https://www.youtube.com/@Tricksterr8oo4" target="_blank">
+    <svg viewBox="0 0 576 512"><path fill="currentColor" d="M549.655 124.083c-6.281-23.655-24.846-42.194-48.608-48.539C456.015 64 288 64 288 64S119.985 64 74.953 75.544c-23.762 6.345-42.327 24.884-48.608 48.539C16 169.118 16 256 16 256s0 86.882 10.345 131.917c6.281 23.655 24.846 42.194 48.608 48.539C119.985 448 288 448 288 448s136.015 0 233.047-11.544c23.762-6.345 42.327-24.884 48.608-48.539C560 342.882 560 256 560 256s0-86.882-10.345-131.917zM232 336V176l142 80-142 80z"/></svg>
+  </a>
+  <a href="https://t.me/+OOR2QOItwHg2YWNk" target="_blank">
+    <svg viewBox="0 0 240 240"><path fill="currentColor" d="M120 0C53.73 0 0 53.73 0 120s53.73 120 120 120 120-53.73 120-120S186.27 0 120 0zm55.2 84.53l-22.14 104.44c-1.66 7.42-6.03 9.28-12.24 5.77l-33.84-24.94-16.33 15.73c-1.8 1.8-3.32 3.32-6.04 3.32l2.16-30.47 55.53-50.13c2.41-2.16-.53-3.38-3.76-1.22l-68.55 43.14-29.52-9.2c-6.42-2-6.54-6.42 1.34-9.52l114.84-44.23c5.33-2.02 9.96 1.34 8.8 9.8z"/></svg>
+  </a>
+</div>
+
+<!-- TERMS BANNER -->
+<div id="terms-banner">
+  By using this site, you agree to our Terms of Service and Privacy Policy.
+  <button onclick="this.parentElement.style.display='none'">Accept</button>
+</div>
+
+<script>
+// Splash fade
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const splash=document.getElementById('splash');
+    splash.style.transition='opacity 1s ease';
+    splash.style.opacity=0;
+    setTimeout(()=>splash.style.display='none',1000);
+    document.querySelector('.floating-social').classList.add('visible');
+  },2500);
+});
+
+// Fake server updates
+const servers = {
+  us:{latency:[],uptime:99.99}, eu:{latency:[],uptime:99.97}, uk:{latency:[],uptime:99.98}, asia:{latency:[],uptime:99.4}
+};
+function randomLatency(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function updateServers(){
+  Object.keys(servers).forEach(s=>{
+    let latencyVal=randomLatency(s==='asia'?55:15,s==='asia'?75:30);
+    servers[s].latency.push(latencyVal);
+    if(servers[s].latency.length>20) servers[s].latency.shift();
+    let avg=Math.round(servers[s].latency.reduce((a,b)=>a+b,0)/servers[s].latency.length);
+    document.getElementById(`${s}-latency`).innerText=avg;
+    servers[s].uptime+=(Math.random()-0.5)*0.05;
+    servers[s].uptime=Math.min(Math.max(servers[s].uptime,90),100);
+    const upEl=document.getElementById(`${s}-uptime`);
+    upEl.innerText=servers[s].uptime.toFixed(2);
+    upEl.style.color=servers[s].uptime>=99?'#22c55e':servers[s].uptime>=95?'#facc15':'#f87171';
+    const barEl=document.getElementById(`${s}-bar`);
+    const width=Math.max(0,Math.min(100,120-avg));
+    barEl.style.width=width+'%';
+    barEl.style.setProperty('--spark-left',width+'%');
+    if(s==='asia'){
+      const asiaDot=document.querySelector("#asia-status").previousElementSibling;
+      if(Math.random()>0.8){document.getElementById("asia-status").innerText="Degraded"; asiaDot.className="status-dot degraded";}
+      else{document.getElementById("asia-status").innerText="Online"; asiaDot.className="status-dot online";}
+    }
+  });
+}
+updateServers();
+setInterval(updateServers,2000);
+
+// FAQ toggle
+document.querySelectorAll('.faq-question').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const a=q.nextElementSibling;
+    a.style.maxHeight=a.style.maxHeight?'':a.scrollHeight+'px';
+    q.querySelector('span').innerText=a.style.maxHeight?'-':'+';
+  });
+});
+</script>
+
+</body>
+</html>
